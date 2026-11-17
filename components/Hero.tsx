@@ -6,9 +6,10 @@ import { EstateImage } from "./EstateImage"
 export function Hero({ onInquiry }: { onInquiry: (context: InquiryContext) => void }) {
   return (
     <section id="top" className="relative flex h-[100svh] min-h-[760px] scroll-mt-24 items-end overflow-hidden bg-[#201e1b] pt-20 text-[#faf9f6]">
-      <EstateImage src={heroImage} alt="Twilight view of a sculptural waterfront estate" className="!absolute !inset-0 !h-full !w-full opacity-80" priority />
+      <EstateImage src={heroImage} alt="Twilight view of a sculptural waterfront estate" className="hero-background !absolute !inset-0 !h-full !w-full opacity-80" priority />
       <div className="absolute inset-0 bg-gradient-to-r from-[#141414]/80 via-[#141414]/35 to-[#141414]/5" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/55 via-transparent to-[#141414]/15" />
+      <div aria-hidden="true" className="hero-light-drift pointer-events-none absolute inset-0" />
       <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-28 pt-32 md:px-16 md:pb-36">
         <p className="mb-7 text-[0.67rem] tracking-[0.25em] text-[#d0b28b]">ARCHITECTURAL &amp; WATERFRONT PROPERTIES</p>
         <h1 className="max-w-4xl font-display text-5xl leading-[1.02] tracking-[-0.035em] sm:text-6xl md:text-7xl lg:text-[6.8rem]">Discreet Representation for Extraordinary Homes.</h1>
