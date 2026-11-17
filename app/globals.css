@@ -47,7 +47,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; }
+@media (min-width: 64rem) { html { scroll-padding-top: 6rem; } }
 body { margin: 0; background: #faf9f6; color: #141414; font-family: var(--font-jakarta), Arial, sans-serif; }
 button, input, select, textarea { font: inherit; }
 ::selection { background: #a68a64; color: #faf9f6; }

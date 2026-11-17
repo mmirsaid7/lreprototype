@@ -23,7 +23,7 @@ export default function Page() {
   }
 
   return <>
-    <Navbar onInquiry={openInquiry} drawerOpen={drawerOpen} />
+    <Navbar onInquiry={openInquiry} />
     <main id="main-content" tabIndex={-1} className="outline-none">
       <Hero onInquiry={openInquiry} />
       <PortfolioSection onInquiry={openInquiry} />
