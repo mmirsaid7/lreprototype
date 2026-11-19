@@ -1,6 +1,6 @@
 "use client"
 
-import { Check, Sparkles } from "lucide-react"
+import { Check } from "lucide-react"
 import type { InquiryContext } from "@/lib/inquiry"
 import { Reveal } from "./Reveal"
 import { SpotlightCard } from "./ui/SpotlightCard"
@@ -23,7 +23,6 @@ const tiers = [
     media: "4K Cinema Film, Twilight Editorial Shoot & Bespoke Print Monograph.",
     fee: "Standard Tiered Commission. 100% of production costs absorbed by firm.",
     cta: "Request Signature Valuation",
-    featured: true,
   },
   {
     number: "03",
@@ -58,26 +57,12 @@ export function AdvisoryTiers({ onInquiry }: { onInquiry: (context: InquiryConte
           {tiers.map((tier, index) => (
             <Reveal key={tier.number} delay={index * 0.08} className="h-full">
               <SpotlightCard
-                className={`relative flex h-full flex-col p-8 md:p-9 transition-all duration-300 shadow-layered shadow-layered-hover ${
-                  tier.featured
-                    ? "border-2 border-[#a68a64] bg-[#fbf9f4]"
-                    : "border border-[#e5e2dc] bg-[#faf9f6]"
-                }`}
+                className="relative flex h-full flex-col p-8 md:p-9 transition-all duration-300 shadow-layered shadow-layered-hover border border-[#e5e2dc] bg-[#faf9f6]"
               >
-                {tier.featured && (
-                  <div className="absolute -top-3.5 left-7 flex items-center gap-1.5 bg-[#141414] px-3 py-0.5 text-[0.56rem] tracking-[0.2em] text-[#faf9f6] uppercase shadow-sm">
-                    <Sparkles size={11} className="text-[#d0b28b]" />
-                    <span>Most Selected Mandate</span>
-                  </div>
-                )}
-
                 <div className="flex items-center justify-between">
                   <p className="text-[0.62rem] font-medium tracking-[0.2em] text-[#8c704c]">
                     TIER {tier.number}
                   </p>
-                  {tier.featured && (
-                    <span className="h-2 w-2 rounded-full bg-[#a68a64] animate-ping opacity-75" />
-                  )}
                 </div>
 
                 <h3 className="mt-4 min-h-[5rem] font-display text-3xl leading-tight text-[#141414]">
@@ -105,18 +90,10 @@ export function AdvisoryTiers({ onInquiry }: { onInquiry: (context: InquiryConte
                   onClick={() =>
                     onInquiry({ intent: "Selling a Property", subject: tier.title })
                   }
-                  className={`mt-9 flex min-h-12 w-full items-center justify-center gap-2 px-4 text-[0.66rem] uppercase tracking-[0.15em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a68a64] active:scale-[0.98] ${
-                    tier.featured
-                      ? "bg-[#141414] text-white hover:bg-[#2e2a25] shadow-md hover:shadow-lg"
-                      : "border border-[#c7c1b6] text-[#272520] hover:border-[#a68a64] hover:bg-[#f4f1eb]"
-                  }`}
+                  className="mt-9 flex min-h-12 w-full items-center justify-center gap-2 px-4 text-[0.66rem] uppercase tracking-[0.15em] transition-all duration-200 border border-[#c7c1b6] text-[#272520] hover:border-[#a68a64] hover:bg-[#f4f1eb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a68a64] active:scale-[0.98]"
                 >
                   <span>{tier.cta}</span>
-                  {tier.featured ? (
-                    <Check aria-hidden="true" size={14} className="text-[#d0b28b]" />
-                  ) : (
-                    <span className="text-xs">→</span>
-                  )}
+                  <span className="text-xs">→</span>
                 </button>
               </SpotlightCard>
             </Reveal>
