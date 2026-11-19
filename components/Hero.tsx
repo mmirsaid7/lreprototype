@@ -31,13 +31,14 @@ export function Hero({ onInquiry }: { onInquiry: (context: InquiryContext) => vo
       <EstateImage
         src={heroImage}
         alt="Twilight view of a sculptural waterfront estate"
-        className="!absolute !inset-0 !h-full !w-full opacity-75"
+        className="hero-background !absolute !inset-0 !h-full !w-full opacity-75"
         priority
       />
 
       {/* Atmospheric Vignette and Gradient Gradients */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#141414]/90 via-[#141414]/45 to-[#141414]/15" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#141414]/75 via-transparent to-[#141414]/25" />
+      <div aria-hidden="true" className="hero-light-drift pointer-events-none absolute inset-0" />
 
       {/* Ambient Glowing Radial Accent behind Hero content */}
       <div

@@ -25,7 +25,7 @@ export default function Page() {
 
   return <>
     <AtmosphericBackground />
-    <Navbar onInquiry={openInquiry} drawerOpen={drawerOpen} />
+    <Navbar onInquiry={openInquiry} />
     <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
       <Hero onInquiry={openInquiry} />
       <PortfolioSection onInquiry={openInquiry} />

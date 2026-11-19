@@ -47,7 +47,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; }
+@media (min-width: 64rem) { html { scroll-padding-top: 6rem; } }
 body { margin: 0; background: #faf9f6; color: #141414; font-family: var(--font-jakarta), Arial, sans-serif; }
 button, input, select, textarea { font: inherit; }
 ::selection { background: #a68a64; color: #faf9f6; }
@@ -59,6 +60,20 @@ button, input, select, textarea { font: inherit; }
 .nav-link::after { position: absolute; right: 0; bottom: -0.55rem; left: 0; height: 1px; background: #a68a64; content: ""; transform: scaleX(0); transform-origin: left; transition: transform 180ms ease; }
 .nav-link:hover::after { transform: scaleX(1); }
 .image-frame img { transition: transform 700ms cubic-bezier(.2,.75,.25,1); }
+.hero-background img { animation: hero-image-drift 28s ease-in-out infinite alternate; transform-origin: 52% 48%; }
+.hero-light-drift {
+  background: radial-gradient(ellipse at 76% 26%, rgb(208 178 139 / 18%), transparent 38%), radial-gradient(ellipse at 14% 74%, rgb(208 178 139 / 9%), transparent 34%);
+  background-size: 125% 125%;
+  animation: hero-light-drift 22s ease-in-out infinite alternate;
+}
+@keyframes hero-image-drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(-0.6%, -0.5%, 0); }
+}
+@keyframes hero-light-drift {
+  from { background-position: 0% 0%; opacity: 0.55; }
+  to { background-position: 100% 100%; opacity: 1; }
+}
 .field-label { display: block; margin-bottom: 0.55rem; color: #777168; font-size: 0.59rem; letter-spacing: 0.16em; text-transform: uppercase; }
 .field-control { display: block; width: 100%; min-height: 3rem; border: 1px solid #d8d1c4; border-radius: 0; background: transparent; padding: 0.75rem 0.85rem; color: #141414; font-size: 0.82rem; outline: none; }
 .field-control:focus { border-color: #a68a64; box-shadow: 0 0 0 1px #a68a64; }
@@ -185,6 +200,8 @@ button, input, select, textarea { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .hero-background img { animation: none !important; transform: scale(1.04); }
+  .hero-light-drift { animation: none !important; opacity: 0.55; }
 }
 
 @layer base {
