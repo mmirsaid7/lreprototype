@@ -25,7 +25,7 @@ export function Hero({ onInquiry }: { onInquiry: (context: InquiryContext) => vo
   return (
     <section
       id="top"
-      className="relative flex h-[100svh] min-h-[760px] scroll-mt-24 items-end overflow-hidden bg-[#181614] pt-20 text-[#faf9f6]"
+      className="relative flex min-h-[100svh] scroll-mt-24 items-end overflow-hidden bg-[#181614] pt-28 text-[#faf9f6]"
     >
       {/* Background Architectural Image */}
       <EstateImage
@@ -82,7 +82,7 @@ export function Hero({ onInquiry }: { onInquiry: (context: InquiryContext) => vo
       </svg>
 
       {/* Hero Content */}
-      <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-28 pt-32 md:px-16 md:pb-36 z-10">
+      <div className="relative mx-auto w-full max-w-[1440px] px-6 pb-20 pt-28 md:px-16 md:pb-28 md:pt-36 z-10">
         {/* Letter-spacing animated eyebrow */}
         <motion.p
           initial={reduceMotion ? false : { opacity: 0, letterSpacing: "0.15em", y: 12 }}
