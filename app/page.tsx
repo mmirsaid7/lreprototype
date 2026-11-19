@@ -4,6 +4,7 @@ import { useState } from "react"
 import { AdvisoryFaq } from "@/components/AdvisoryFaq"
 import { AdvisoryTiers } from "@/components/AdvisoryTiers"
 import { AgentAuthority } from "@/components/AgentAuthority"
+import { AtmosphericBackground } from "@/components/AtmosphericBackground"
 import { Footer } from "@/components/Footer"
 import { Hero } from "@/components/Hero"
 import { InquiryDrawer } from "@/components/InquiryDrawer"
@@ -23,8 +24,9 @@ export default function Page() {
   }
 
   return <>
+    <AtmosphericBackground />
     <Navbar onInquiry={openInquiry} drawerOpen={drawerOpen} />
-    <main id="main-content" tabIndex={-1} className="outline-none">
+    <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
       <Hero onInquiry={openInquiry} />
       <PortfolioSection onInquiry={openInquiry} />
       <ProgramSection />
